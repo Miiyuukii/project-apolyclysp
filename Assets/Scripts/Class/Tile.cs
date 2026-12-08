@@ -1,12 +1,18 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class Tile : BaseBehaviour
 {
-    [SerializeField] int TileID;
-    [SerializeField] Vector2 TilePos;
+    public Facility CurrentUnit { get; set; }
 
-    public ITileUnit CurrentUnit { get; set; }
+    public string GetTileID() => transform.parent.name + gameObject.name;
+    public Vector2 GetTilePosition() => transform.position;
 
-    public int GetTileID() => TileID;
-    public Vector2 GetTilePosition() => TilePos;
+    BoxCollider2D col;
+
+    void Start()
+    {
+        col = GetComponent<BoxCollider2D>();
+        col.isTrigger = true;
+    }
 }
