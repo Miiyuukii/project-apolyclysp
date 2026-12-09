@@ -26,9 +26,10 @@ public class DemolishTool : BaseBehaviour
     void Update()
     {
         if (IsActive) hoverTile = GameSystem.GetTileAtMouse();
+        if (IsActive && GameSystem.IsLeftClicked) MouseClickEvent();
     }
 
-    void DemolishButtonEvent()
+    void MouseClickEvent()
     {
         if (IsActive && hoverTile != null)
         {
@@ -36,10 +37,14 @@ public class DemolishTool : BaseBehaviour
             {
                 hoverTile.CurrentUnit.DestroyUnit();
                 hoverTile.CurrentUnit = null;
+                IsActive = false;
             }
-            else { } // show message box (tile is empty)
-            return;
+            else { LogInfo("Tile is empty"); } // show message box (tile is empty)
         }
+    }
+
+    void DemolishButtonEvent()
+    {
         if (IsActive)
         {
             hoverTile = null;

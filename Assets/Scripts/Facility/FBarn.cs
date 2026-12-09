@@ -6,6 +6,13 @@ public class FBarn : Facility
     int Foodgain = 3;
     bool IsActive = false;
 
+    public override string GetName() => "Barn";
+    void Start()
+    {
+        HP = 50;
+        Initialize();
+        SetupFriendly();
+    }
     public override void OnCycleBeforeCompleted()
     {
         if (IsActive) GameController.Instance.Food += Foodgain;

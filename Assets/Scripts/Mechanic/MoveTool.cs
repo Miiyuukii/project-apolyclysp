@@ -39,31 +39,11 @@ public class MoveTool : BaseBehaviour
         }
         if (IsActive) hoverTile = GameSystem.GetTileAtMouse();
         else hoverTile = null;
+        if (IsActive && GameSystem.IsLeftClicked) MouseClickEvent();
     }
 
     void MoveButtonEvent()
     {
-        if (IsActive && hoverTile != null)
-        {
-            if (CurrentUnit != null)
-            {
-                if (hoverTile.CurrentUnit == null)
-                {
-                    MoveUnit();
-                }
-                else { } // show message box (tile is occupied)
-            }
-            else
-            {
-                if (hoverTile.CurrentUnit != null)
-                {
-                    CurrentUnit = hoverTile.CurrentUnit;
-                    pickedTile = hoverTile;
-                }
-                else { } // show message box (tile is empty)
-            }
-            return;
-        }
         if (IsActive)
         {
             pickedTile = null;
@@ -77,16 +57,36 @@ public class MoveTool : BaseBehaviour
         }
     }
 
-    void MoveUnit()
+    void MouseClickEvent()
     {
-        IsActive = false;
+        if (!IsActive) return;
+        if (hoverTile != null)
+        {
+            if (CurrentUnit != null)
+            {
+                if (hoverTile.CurrentUnit == null)
+                {
+                    IsActive = false;
 
-        pickedTile.CurrentUnit.MoveUnit(hoverTile);
-        pickedTile.CurrentUnit = null;
+                    pickedTile.CurrentUnit.MoveUnit(hoverTile);
+                    pickedTile.CurrentUnit = null;
 
-        CurrentUnit = null;
+                    CurrentUnit = null;
 
-        DisableMove();
+                    DisableMove();
+                }
+                else { LogInfo("Tile is occupied."); } // show message box (tile is occupied)
+            }
+            else
+            {
+                if (hoverTile.CurrentUnit != null)
+                {
+                    CurrentUnit = hoverTile.CurrentUnit;
+                    pickedTile = hoverTile;
+                }
+                else { LogInfo("Tile is empty or null."); } // show message box (tile is empty)
+            }
+        }
     }
 
     void EnableMove()

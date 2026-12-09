@@ -2,9 +2,12 @@ using UnityEngine;
 public class FTreeyard : Facility
 {
     int WoodGain = 1;
-    public override void Start()
+    public override string GetName() => "Treeyard";
+    void Start()
     {
-        base.Start();
+        HP = 50;
+        Initialize();
+        SetupFriendly();
         if (GameController.Instance.Upgrade.Contains(UpgradeID.CHEMICAL_FARM)) WoodGain += 1;
     }
     public override void OnUpgradeSelected(string upgradeKey)

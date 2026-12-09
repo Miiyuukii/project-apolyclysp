@@ -4,20 +4,53 @@ using UnityEngine.InputSystem;
 
 public static class GameSystem
 {
+    /// 
+    /// Game system
+    /// 
     public static float DeltaTime => GameController.Instance.IsPaused ? 0 : GameController.Instance.GameSpeed * Time.deltaTime;
     public static float FixedTime => GameController.Instance.IsPaused ? 0 : GameController.Instance.GameSpeed * Time.fixedDeltaTime;
+    private static readonly Collider2D[] _hitResults = new Collider2D[1];
     public static Tile GetTileAtMouse()
     {
-        Vector2 mousePos = Mouse.current.position.ReadValue();
-        Ray ray = Camera.main.ScreenPointToRay(mousePos);
+        // 1. Convert mouse screen position to actual 2D world coordinates
+        Vector2 worldPos = Camera.main.ScreenToWorldPoint(MousePosition);
 
-        RaycastHit2D hit = Physics2D.GetRayIntersection(ray);
-        var col = hit.collider;
-        var tile = col.gameObject.GetComponent<Tile>();
+        // 2. Configure filter to hit triggers on layer 6
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(1 << 6);
+        filter.useTriggers = true;
 
-        if (col != null && tile != null) return tile;
+        // 3. Check the single point under the mouse
+        if (Physics2D.OverlapPoint(worldPos, filter, _hitResults) > 0)
+        {
+            if (_hitResults[0].TryGetComponent<Tile>(out var tile))
+            {
+                return tile;
+            }
+        }
+
         return null;
     }
+    public static int MaxUnitCount(Facility facility)
+    {
+        if (facility.GetType() == typeof(FGenerator) && GameController.Instance.Upgrade.Contains(UpgradeID.SOLAR_POWER)) return 4;
+        return 3;
+    }
+    private const string Glyphs = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    public static string GenerateRandomString(int length)
+    {
+        char[] chars = new char[length];
+        for (int i = 0; i < length; i++)
+        {
+            chars[i] = Glyphs[UnityEngine.Random.Range(0, Glyphs.Length)];
+        }
+        return new string(chars);
+    }
+
+    /// 
+    /// Calculation
+    /// 
 
     public static (int Wood, int Food, int Energy) CalculateRepair((int Wood, int Food, int Energy) Price, float hpMising)
     {
@@ -29,6 +62,26 @@ public static class GameSystem
         var mult = ReturnRate;
         return ((int)Math.Ceiling(Price.Wood * mult), (int)Math.Ceiling(Price.Food * mult), (int)Math.Ceiling(Price.Energy * mult));
     }
+    public static bool HaveEnoughFund(FacilityInfo facilityInfo)
+    {
+        if (facilityInfo.Wood > GameController.Instance.Wood) return false;
+        if (facilityInfo.Energy > GameController.Instance.Energy) return false;
+        if (facilityInfo.Food > GameController.Instance.Food) return false;
+        return true;
+    }
+
+    ///
+    /// Mouse Section
+    /// 
+
+    public static Vector2 MousePosition =>
+        Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+
+    public static Vector2 MousePositionInWorld =>
+        Camera.main != null ? (Vector2)Camera.main.ScreenToWorldPoint(MousePosition) : Vector2.zero;
+
+    public static bool IsLeftClicked => Mouse.current.leftButton.wasPressedThisFrame;
+    public static bool IsRightClicked => Mouse.current.rightButton.wasPressedThisFrame;
 }
 
 public static class UpgradeID

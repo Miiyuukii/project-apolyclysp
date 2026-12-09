@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 929daab7f5e01df47bdddadfdde39bd3, type: 3}
+  m_Name: Cookcamp
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityInfo
+  FacilityName: Cook Camp
+  FacilityIcon: {fileID: -727840256, guid: 4d2eaa61b314a72488ff775e1d451026, type: 3}
+  Wood: 3
+  Energy: 1
+  Food: 0
+  facility: {fileID: 1404075727147090032, guid: 8e681773dae0f964988d3635d46c999e, type: 3}
+  RequireKey: 

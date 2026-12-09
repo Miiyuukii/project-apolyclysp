@@ -1,4 +1,5 @@
 using System.Linq;
+using UnityEngine;
 
 public class FGunnercamp : Facility
 {
@@ -9,11 +10,18 @@ public class FGunnercamp : Facility
     bool IsActive = false;
     float timer;
 
-    public override void Start()
+    [SerializeField] GameObject prefabProjectile;
+
+    public override string GetName() => "Gunner Camp";
+
+    void Start()
     {
-        base.Start();
+        HP = 75;
+        Initialize();
+        SetupFriendly();
         if (GameController.Instance.Upgrade.Contains(UpgradeID.IMP_AMMUNITION)) Gundamage += 15;
     }
+
     public override void OnUpgradeSelected(string upgradeKey)
     {
         if (upgradeKey == UpgradeID.IMP_AMMUNITION) Gundamage += 15;
@@ -32,19 +40,22 @@ public class FGunnercamp : Facility
         }
     }
 
-    void Update()
+    public override void Update()
     {
+        base.Update();
         if (!IsActive) return;
         timer += GameSystem.DeltaTime;
-        if (timer > 1)
+        if (timer > 1f)
         {
-            timer = 0;
+            timer = 0f;
             DamageEnemy();
         }
     }
     void DamageEnemy()
     {
         int damage = Gundamage + GameController.Instance.Units.OfType<FTrainingcamp>().Count((x) => x.IsActive) * 5;
-        // shoot first enemy in lane
+        var p = Instantiate(prefabProjectile);
+        p.transform.position = transform.position;
+        p.GetComponent<FacilityProjectile>().Damage = Gundamage;
     }
 }

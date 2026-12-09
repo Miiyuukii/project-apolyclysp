@@ -19,18 +19,15 @@ public class BaseBehaviour : MonoBehaviour
 
 public static class Logger
 {
-    [Conditional("ENABLE_LOGS")]
     public static void LogInfo(MonoBehaviour s, string message)
     {
         UnityEngine.Debug.Log($"{s.name} [{s.gameObject.name}]: {message}");
     }
-    [Conditional("ENABLE_LOGS")]
     public static void LogWarning(MonoBehaviour s, object message)
     {
         UnityEngine.Debug.LogWarning($"{s.name} [{s.gameObject.name}]: {message}");
     }
 
-    [Conditional("ENABLE_LOGS")]
     public static void LogError(MonoBehaviour s, object message)
     {
         UnityEngine.Debug.LogError($"{s.name} [{s.gameObject.name}]: {message}");
