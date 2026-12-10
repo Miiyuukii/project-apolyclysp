@@ -146,6 +146,13 @@ public class GameController : BaseBehaviour
     }
     void UpgradeSelected(string upgradeKey)
     {
-        if (upgradeKey == UpgradeID.STRONGHOLD_MAPPING) UnitCountMax += 1;
+
+    }
+
+    public static Action OnGameOver;
+    public void HandleGameOver()
+    {
+        IsPaused = true;
+        OnGameOver?.Invoke();
     }
 }

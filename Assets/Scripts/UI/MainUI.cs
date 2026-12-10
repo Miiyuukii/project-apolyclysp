@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -12,7 +13,9 @@ public class MainUI : BaseBehaviour
     [SerializeField] TMP_Text WaveText;
     [SerializeField] Slider WaveProgressSlider;
     [SerializeField] Button FFButton;
+    TMP_Text ffText;
     [SerializeField] Button PauseButton;
+    TMP_Text pauseText;
 
     [Header("Side Panel")]
     [SerializeField] FacilityInfo[] facilityInfos;
@@ -36,20 +39,25 @@ public class MainUI : BaseBehaviour
         SetupFacilityButton();
         SetupTopPanel();
 
+        ffText = FFButton.GetComponentInChildren<TMP_Text>();
+        pauseText = PauseButton.GetComponentInChildren<TMP_Text>();
+
         GameController.OnUpgradeSelected += OnUpgradeSelected;
         GameController.OnUnitUpdated += OnUnitUpdated;
     }
 
     void Update()
     {
-        WaveText.text = $"Wave #{GameController.Instance.CurrentWave}";
+        WaveText.text = $"Wave #{GameController.Instance.CurrentWave + 1}";
         var f = $"<color=red><size=24>\U0001f356</size></color>{GameController.Instance.Food}";
         var e = $"<color=yellow><size=24>\u26A1</size></color>{GameController.Instance.Energy}";
         var w = $"<color=#9A5D00><size=24>\U0001FAB5</size></color>{GameController.Instance.Wood}";
         var r = $"<color=lightblue><size=24>\U0001F52C</size></color>{GameController.Instance.ResearchPoint}";
         // var u = $"Units: {GameController.Instance.UnitCount} / {GameController.Instance.UnitCountMax}";
         InfoText.text = $"<align=flush>{f} {e} {w}</align><br>{r}<br>Score: {GameController.Instance.Score}<br>Enemy Slain: {GameController.Instance.EnemySlain}";
-        // WaveProgressSlider
+        WaveProgressSlider.value = Math.Max(0.025f, (float)AiController.Instance.currentWaveDefeatedCount / (float)AiController.Instance.currentWaveSpawnedCount);
+        pauseText.text = GameController.Instance.IsPaused ? "Unpause" : "Pause";
+        ffText.text = $"{GameController.Instance.GameSpeed}x";
         UpdateButtons();
     }
 

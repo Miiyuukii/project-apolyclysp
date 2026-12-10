@@ -30,6 +30,9 @@ public abstract class Facility : BaseBehaviour, ITileUnit
 
     int MaxHP;
 
+    AudioSource a;
+    [SerializeField] AudioClip hurt;
+
     public virtual void Initialize()
     {
         MaxHP = HP;
@@ -43,6 +46,9 @@ public abstract class Facility : BaseBehaviour, ITileUnit
         col.size = new Vector2(0.667f, 0.667f);
 
         ID = GameSystem.GenerateRandomString(8);
+
+        a = GetComponent<AudioSource>();
+        a.volume = 0.2f;
     }
 
     public virtual void Update()
@@ -82,6 +88,7 @@ public abstract class Facility : BaseBehaviour, ITileUnit
     {
         HP -= amount;
         StartCoroutine(nameof(Fade));
+        a.PlayOneShot(hurt);
         if (HP <= 0)
         {
             HP = 0;

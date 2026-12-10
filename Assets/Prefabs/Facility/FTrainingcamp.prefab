@@ -159,4 +159,6 @@ MonoBehaviour:
   _food: 0
   _energy: 0
   GetSprite: {fileID: 1684182467, guid: 4d2eaa61b314a72488ff775e1d451026, type: 3}
+  tile: {fileID: 0}
+  hurt: {fileID: 8300000, guid: 94c832969f3c9ac4e99110d738026a73, type: 3}
   IsActive: 0

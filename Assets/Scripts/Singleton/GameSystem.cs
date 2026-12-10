@@ -33,8 +33,8 @@ public static class GameSystem
     }
     public static int MaxUnitCount(Facility facility)
     {
-        if (facility.GetType() == typeof(FGenerator) && GameController.Instance.Upgrade.Contains(UpgradeID.SOLAR_POWER)) return 4;
-        return 3;
+        if (facility.GetType() == typeof(FGenerator) && GameController.Instance.Upgrade.Contains(UpgradeID.SOLAR_POWER)) return 9;
+        return 8;
     }
     private const string Glyphs = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
@@ -95,10 +95,6 @@ public static class UpgradeID
     /// </summary>
     public const string TRAINING_CAMP = "trainingcamp";
     /// <summary>
-    /// Unlock Trap
-    /// </summary>
-    public const string TRAP = "trap";
-    /// <summary>
     /// Unlock Barrier
     /// </summary>
     public const string BARRIER = "barrier";
@@ -123,33 +119,13 @@ public static class UpgradeID
     /// </summary>
     public const string ENERGY_EFF = "energyefficiency";
     /// <summary>
-    /// Reduce move tool cooldown by 0.5s
-    /// </summary>
-    public const string RELOC_PLAN = "relocationplan";
-    /// <summary>
-    /// Increase facility count by 1
-    /// </summary>
-    public const string STRONGHOLD_MAPPING = "strongholdmapping";
-    /// <summary>
     /// Improve Barrier durability by 25 hp
     /// </summary>
     public const string DURABLE_BARRIER = "durablebarrier";
     /// <summary>
-    /// Improve Trap ability by 25 damages
-    /// </summary>
-    public const string STRONGER_TRAP = "strongertrap";
-    /// <summary>
     /// Improve Cook Camp output by 1
     /// </summary>
     public const string BETTER_APPLIANCE = "betterappliance";
-    /// <summary>
-    /// Can repair a facility
-    /// </summary>
-    public const string ENGI_TRAINING = "engineertraining";
-    /// <summary>
-    /// Unlock Watchtower
-    /// </summary>
-    public const string WATCHTOWER = "watchtower";
     /// <summary>
     /// Unlock Facility Wall
     /// </summary>
@@ -158,8 +134,4 @@ public static class UpgradeID
     /// Increase Generator limit by 1
     /// </summary>
     public const string SOLAR_POWER = "solarpower";
-    /// <summary>
-    /// Unlock Wind Turbine
-    /// </summary>
-    public const string WIND_POWER = "windpower";
 }

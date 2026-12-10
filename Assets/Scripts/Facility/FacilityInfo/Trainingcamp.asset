@@ -18,4 +18,4 @@ MonoBehaviour:
   Energy: 2
   Food: 2
   facility: {fileID: 8546742413050613460, guid: 4323926a6ceb7c2459925a8781e4953b, type: 3}
-  RequireKey: 
+  RequireKey: trainingcamp

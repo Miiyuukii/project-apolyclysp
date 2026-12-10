@@ -22,7 +22,7 @@ public enum EnemyTier
     Boss
 }
 
-[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(SpriteRenderer), typeof(AudioSource))]
 public abstract class Creep : BaseBehaviour
 {
     [Header("Base Stats")]
@@ -48,6 +48,8 @@ public abstract class Creep : BaseBehaviour
     public EnemyTier Tier => tier;
 
     SpriteRenderer s;
+    AudioSource a;
+    [SerializeField] AudioClip hurt;
 
     public virtual void Initialize(int lane, float gridTileSize = 1f)
     {
@@ -63,6 +65,9 @@ public abstract class Creep : BaseBehaviour
         isDead = false;
 
         s = GetComponent<SpriteRenderer>();
+        a = GetComponent<AudioSource>();
+
+        a.volume = 0.2f;
     }
 
     protected virtual void Update()
@@ -106,6 +111,10 @@ public abstract class Creep : BaseBehaviour
         {
             currentTarget = t.CurrentUnit ?? null;
         }
+        if (other.TryGetComponent<GameOverArea>(out var a))
+        {
+            if (a != null) GameController.Instance.HandleGameOver();
+        }
     }
 
     protected virtual void OnTriggerStay2D(Collider2D other)
@@ -127,6 +136,8 @@ public abstract class Creep : BaseBehaviour
 
         HP -= amount;
         StartCoroutine(nameof(Fade));
+        a.PlayOneShot(hurt);
+
         if (HP <= 0)
         {
             HP = 0;

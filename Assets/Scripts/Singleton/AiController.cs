@@ -53,8 +53,8 @@ public class AiController : BaseBehaviour
     private float waveTimer;
     private int waveNumber;
 
-    private int currentWaveSpawnedCount;
-    private int currentWaveDefeatedCount;
+    public int currentWaveSpawnedCount;
+    public int currentWaveDefeatedCount;
     private bool bigWaveTriggered;
     private bool waveActive;
     private bool currentWaveIsBigWave;

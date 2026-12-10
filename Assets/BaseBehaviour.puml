@@ -1,0 +1,10 @@
+@startuml
+class BaseBehaviour {
+}
+class Logger <<static>> {
+    + {static} LogInfo(s:MonoBehaviour, message:string) : void
+    + {static} LogWarning(s:MonoBehaviour, message:object) : void
+    + {static} LogError(s:MonoBehaviour, message:object) : void
+}
+MonoBehaviour <|-- BaseBehaviour
+@enduml

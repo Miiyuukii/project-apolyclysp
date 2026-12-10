@@ -1,0 +1,257 @@
+@startuml
+class BaseBehaviour {
+}
+class Logger <<static>> {
+    + {static} LogInfo(s:MonoBehaviour, message:string) : void
+    + {static} LogWarning(s:MonoBehaviour, message:object) : void
+    + {static} LogError(s:MonoBehaviour, message:object) : void
+}
+MonoBehaviour <|-- BaseBehaviour
+enum CreepState {
+    Moving,
+    Attacking,
+}
+enum AttackPriority {
+    First,
+    Last,
+    Strong,
+}
+enum EnemyTier {
+    Normal,
+    Elite,
+    Boss,
+}
+abstract class Creep {
+    + <<virtual>> Initialize(lane:int, gridTileSize:float) : void
+    + <<virtual>> Move() : void
+    + <<virtual>> Attack() : void
+    + <<virtual>> TakeDamage(amount:int) : void
+}
+BaseBehaviour <|-- Creep
+Creep --> "Tier" EnemyTier
+class CreepProjectile {
+    + Initialize(targetFacility:Facility, dmg:int) : void
+}
+BaseBehaviour <|-- CreepProjectile
+abstract class Facility {
+    + AllowMove : bool <<get>>
+    + AllowDestroy : bool <<get>>
+    + AllowRepair : bool <<get>>
+    + Wood : int <<get>>
+    + Food : int <<get>>
+    + Energy : int <<get>>
+    + ID : string <<get>>
+    + <<virtual>> Initialize() : void
+    + <<virtual>> Update() : void
+    + <<virtual>> OnDestroy() : void
+    + <<virtual>> MoveUnit(targetTile:Tile) : void
+    + <<virtual>> DestroyUnit() : void
+    + <<virtual>> RepairUnit() : void
+    + {abstract} GetName() : string
+    + GetID() : string
+    + <<virtual>> CalculateDamage(amount:int) : void
+    + <<virtual>> OnUpgradeSelected(upgradeKey:string) : void
+    + <<virtual>> OnCycleBeforeCompleted() : void
+    + <<virtual>> OnCycleCompleted() : void
+    + <<virtual>> OnCycleAfterCompleted() : void
+}
+BaseBehaviour <|-- Facility
+ITileUnit <|-- Facility
+Facility --> "GetSprite" Sprite
+Facility o-> "tile" Tile
+class FacilityProjectile {
+    + Damage : int
+}
+BaseBehaviour <|-- FacilityProjectile
+class Tile {
+    + GetTileID() : string
+    + GetTilePosition() : Vector2
+}
+class "Action`3"<T1,T2,T3> {
+}
+BaseBehaviour <|-- Tile
+Tile --> "CurrentUnit" Facility
+Tile --> "OnFacilityChanged<string,Facility,Facility>" "Action`3"
+class RunnerVariant1 {
+}
+Creep <|-- RunnerVariant1
+class TankVariant1 {
+}
+Creep <|-- TankVariant1
+class TankVariant2 {
+}
+Creep <|-- TankVariant2
+class WalkerVariant1 {
+}
+Creep <|-- WalkerVariant1
+class WalkerVariant2 {
+}
+Creep <|-- WalkerVariant2
+class WalkerVariant3 {
+}
+Creep <|-- WalkerVariant3
+class FBarn {
+    + <<override>> GetName() : string
+    + <<override>> OnCycleBeforeCompleted() : void
+    + <<override>> OnCycleAfterCompleted() : void
+}
+Facility <|-- FBarn
+class FBarrier {
+    + <<override>> GetName() : string
+}
+Facility <|-- FBarrier
+class FCookcamp {
+    + <<override>> GetName() : string
+    + <<override>> OnCycleBeforeCompleted() : void
+}
+Facility <|-- FCookcamp
+class FFacilityWall {
+    + <<override>> GetName() : string
+}
+Facility <|-- FFacilityWall
+class FFarmland {
+    + <<override>> GetName() : string
+    + <<override>> OnUpgradeSelected(upgradeKey:string) : void
+    + <<override>> OnCycleBeforeCompleted() : void
+}
+Facility <|-- FFarmland
+class FGenerator {
+    + <<override>> GetName() : string
+    + <<override>> OnUpgradeSelected(upgradeKey:string) : void
+    + <<override>> OnCycleBeforeCompleted() : void
+}
+Facility <|-- FGenerator
+class FGunnercamp {
+    + <<override>> GetName() : string
+    + <<override>> OnUpgradeSelected(upgradeKey:string) : void
+    + <<override>> OnCycleAfterCompleted() : void
+    + <<override>> Update() : void
+}
+Facility <|-- FGunnercamp
+class FResearchcamp {
+    + <<override>> GetName() : string
+    + <<override>> Update() : void
+    + <<override>> OnCycleAfterCompleted() : void
+    + <<override>> OnUpgradeSelected(upgradeKey:string) : void
+}
+Facility <|-- FResearchcamp
+class FTrainingcamp {
+    + IsActive : bool = false
+    + <<override>> GetName() : string
+    + <<override>> OnCycleAfterCompleted() : void
+}
+Facility <|-- FTrainingcamp
+class FTreeyard {
+    + <<override>> GetName() : string
+    + <<override>> OnUpgradeSelected(upgradeKey:string) : void
+    + <<override>> OnCycleBeforeCompleted() : void
+}
+Facility <|-- FTreeyard
+interface ITileUnit {
+}
+class DemolishTool {
+    + IsActive : bool
+}
+BaseBehaviour <|-- DemolishTool
+class AiController {
+    + Difficulty : int = 1
+    + currentWaveSpawnedCount : int
+    + currentWaveDefeatedCount : int
+    + LaneCount : int <<get>>
+    + OnCreepDied(creep:Creep) : void
+}
+class "List`1"<T> {
+}
+BaseBehaviour <|-- AiController
+AiController --> "Instance" AiController
+AiController o-> "SpawnList<Creep>" "List`1"
+class FacilityController {
+    + SetFacility(f:FacilityInfo) : void
+}
+BaseBehaviour <|-- FacilityController
+FacilityController --> "Instance" FacilityController
+FacilityController --> "CurrentFacility" FacilityInfo
+class GameController {
+    + CurrentWave : int = 0
+    + Score : int = 0
+    + EnemySlain : int = 0
+    + Wood : int = 0
+    + Energy : int = 0
+    + Food : int = 0
+    + ResearchPoint : int = 0
+    + RefundRate : float = 0.5f
+    + UnitCount : int <<get>>
+    + UnitCountMax : int = 8
+    + GameSpeed : float = 1
+    + HandleFF() : void
+    + IsPaused : bool = false
+    + HandlePause() : void
+    + AddUpgrade(upgradeKey:string) : void
+    + HandleGameOver() : void
+}
+class "List`1"<T> {
+}
+class "Action`2"<T1,T2> {
+}
+class "Action`1"<T> {
+}
+BaseBehaviour <|-- GameController
+GameController --> "Instance" GameController
+GameController o-> "Units<ITileUnit>" "List`1"
+GameController --> "OnUnitUpdated<Facility,Facility>" "Action`2"
+GameController --> "OnCycleAfterCompleted" Action
+GameController --> "OnUpgradeSelected<string>" "Action`1"
+GameController o-> "Upgrade<string>" "List`1"
+GameController --> "OnGameOver" Action
+class GameSystem <<static>> {
+    + {static} DeltaTime : float <<get>>
+    + {static} FixedTime : float <<get>>
+    + {static} GetTileAtMouse() : Tile
+    + {static} MaxUnitCount(facility:Facility) : int
+    + {static} GenerateRandomString(length:int) : string
+    + {static} CalculateRepair(Price:(int Wood, int Food, int Energy), hpMising:float) : (int Wood, int Food, int Energy)
+    + {static} CalculateRefund(Price:(int Wood, int Food, int Energy), ReturnRate:float) : (int Wood, int Food, int Energy)
+    + {static} HaveEnoughFund(facilityInfo:FacilityInfo) : bool
+    + {static} IsLeftClicked : bool <<get>>
+    + {static} IsRightClicked : bool <<get>>
+}
+class UpgradeID <<static>> {
+    + <<const>> BARN : string = "barn"
+    + <<const>> TRAINING_CAMP : string = "trainingcamp"
+    + <<const>> BARRIER : string = "barrier"
+    + <<const>> IMP_DEMOLITION : string = "improveddemolition"
+    + <<const>> IMP_AMMUNITION : string = "improvedammunition"
+    + <<const>> WORKFLOWS_OVERHAUL : string = "workflowsoverhaul"
+    + <<const>> CHEMICAL_FARM : string = "chemfarm"
+    + <<const>> ENERGY_EFF : string = "energyefficiency"
+    + <<const>> DURABLE_BARRIER : string = "durablebarrier"
+    + <<const>> BETTER_APPLIANCE : string = "betterappliance"
+    + <<const>> PROTECTOR : string = "protector"
+    + <<const>> SOLAR_POWER : string = "solarpower"
+}
+GameSystem --> "MousePosition" Vector2
+GameSystem --> "MousePositionInWorld" Vector2
+class GameOverUI {
+    + OnGameOver() : void
+}
+BaseBehaviour <|-- GameOverUI
+class MainUI {
+}
+BaseBehaviour <|-- MainUI
+class ResearchUI {
+}
+BaseBehaviour <|-- ResearchUI
+class FacilityInfo {
+    + FacilityName : string
+    + Wood : int = 0
+    + Energy : int = 0
+    + Food : int = 0
+    + RequireKey : string
+}
+ScriptableObject <|-- FacilityInfo
+FacilityInfo --> "FacilityIcon" Sprite
+FacilityInfo --> "facility" Facility
+class GameOverArea {
+}
+BaseBehaviour <|-- GameOverArea
+@enduml
